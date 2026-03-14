@@ -1,0 +1,17 @@
+{
+  "reasoning": {
+    "reasoning_steps": [
+      "Step 1: GC content is 0.470 (moderate range, 0.45-0.55). This does not strongly suggest open chromatin in K562, indicating neither a strong accessibility advantage nor a silencing signal. The CpG O/E ratio is below the CpG island threshold, consistent with an enhancer rather than promoter-proximal region.",
+      "Step 2: Two key erythroid driver motifs are identified - GATA1 (score 13.87 at pos 24-34, + strand) is a high-confidence hit for the master erythroid regulator. TAL1::GATA1 (score 11.42 at pos 5-18, + strand) represents the TAL1/GATA1 heterodimer binding site.",
+      "Step 3: TF family analysis shows GATA, bHLH, ETS, and Krueppel-like families are represented (4 distinct families). Driver coverage is 40% - GATA1 and TAL1 are present, but KLF1, FLI1, and RUNX1 are missing. The absence of KLF1 (erythroid-specific) limits full erythroid enhancer potential.",
+      "Step 4: GATA1 and TAL1::GATA1 are spaced at 19 bp (within the 9-40 bp canonical window), consistent with LDB1/LMO2 complex recruitment architecture. This is the strongest grammar signal. ELK1 (ETS) at position 88 is isolated from the GATA-TAL1 cluster, providing independent but non-synergistic activation.",
+      "Step 5: The GATA1-TAL1 synergistic pair is validated with 19 bp spacing. No other known synergistic pairs (e.g., GATA1-KLF1) are present. SP1 at position 142 provides a general transcriptional activation signal but lacks erythroid specificity.",
+      "Step 6: Positive factors: canonical GATA1-TAL1 grammar (19 bp), multi-family representation (4 families), and strong individual motif scores. Negative factors: moderate GC (no strong accessibility signal), only 40% driver coverage, and low motif density.",
+      "Step 7: The canonical GATA1-TAL1 cooperativity is the dominant driver, supported by ancillary ETS and Krueppel-like motifs. However, missing core drivers (KLF1, FLI1, RUNX1) and neutral chromatin context limit maximal activation. Net prediction: moderate activity."
+    ],
+    "conclusion": "Expression Level: 2 - Moderate. Functional K562 enhancer driven by canonical GATA1-TAL1 cooperative grammar (19 bp spacing) with ETS and SP1 support. Incomplete driver coverage (40%) and moderate GC content limit activity below the highly active threshold.",
+    "labels": {
+      "tfs": ["GATA1", "TAL1::GATA1", "ELK1", "SP1"]
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "seq_id": "toy_lite_001",
+  "sequence": "GCTAGGCAGTGCAGCTGTCAGGATAAACCTGTCAGATGGCACTGATAACTGCTGCTATCGATGCAATCGGATCAGTCTAGGCTAGATCGCGATAGCTAGCGGCATCGATATCGCTAGCGATCGATCGCAATCGATCGATATCAGCTGGATCGCATAGCTAGATCGATCGCTAGCGATGCATCGGATCAATCGATCGATCG",
+  "motif_hits": [
+    {
+      "matrix_id": "MA0035",
+      "name": "GATA1",
+      "tf_family": "GATA",
+      "tf_class": "C4 zinc finger-type",
+      "start": 24,
+      "end": 34,
+      "strand": "+",
+      "score": 13.87,
+      "pvalue": 2.1e-6
+    },
+    {
+      "matrix_id": "MA0140",
+      "name": "TAL1::GATA1",
+      "tf_family": "bHLH",
+      "tf_class": "Basic helix-loop-helix",
+      "start": 5,
+      "end": 18,
+      "strand": "+",
+      "score": 11.42,
+      "pvalue": 8.7e-6
+    },
+    {
+      "matrix_id": "MA0028",
+      "name": "ELK1",
+      "tf_family": "ETS",
+      "tf_class": "Winged helix-turn-helix",
+      "start": 88,
+      "end": 98,
+      "strand": "-",
+      "score": 10.56,
+      "pvalue": 1.5e-5
+    },
+    {
+      "matrix_id": "MA0079",
+      "name": "SP1",
+      "tf_family": "Krueppel-like",
+      "tf_class": "C2H2 zinc finger",
+      "start": 142,
+      "end": 153,
+      "strand": "+",
+      "score": 9.88,
+      "pvalue": 3.2e-5
+    }
+  ]
+}
