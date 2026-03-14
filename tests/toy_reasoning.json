@@ -1,0 +1,26 @@
+{
+  "reasoning": {
+    "key_features": {
+      "dominant_tfs": ["GATA1", "TAL1"],
+      "tf_families": {"GATA": ["GATA1"], "bHLH": ["TAL1"], "ETS": ["ELK1"]},
+      "motif_spacing_check": "GATA1 at 24-34, TAL1 at 5-18: spacing ~19 bp, within 9-40 bp window for LDB1/LMO2 recruitment",
+      "gc_status": "GC content 0.470 — moderate range"
+    },
+    "reasoning_steps": [
+      "Step 1: GC content is 0.470 (moderate, 0.45-0.55), neutral chromatin signal in K562. CpG O/E of 0.512 below CpG island threshold.",
+      "Step 2: GATA1 (score 13.87, pos 24-34) is the top driver — master erythroid regulator. TAL1 (score 11.42, pos 5-18) provides bHLH cooperativity.",
+      "Step 3: Three TF families represented (GATA, bHLH, ETS, Krueppel-like). Driver coverage: 40% — GATA1 and TAL1 present, KLF1/FLI1/RUNX1 missing.",
+      "Step 4: GATA1-TAL1 spacing is 19 bp (within canonical 9-40 bp window), consistent with LDB1/LMO2 complex recruitment.",
+      "Step 5: No additional known synergistic pairs found. SP1 at position 142 is a general activator without erythroid specificity.",
+      "Step 6: Positive: canonical GATA1-TAL1 grammar, multi-family representation, strong individual scores. Negative: moderate GC, 40% driver coverage, low density.",
+      "Step 7: Net prediction: moderate activity driven by GATA1-TAL1 cooperativity, limited by missing core drivers."
+    ],
+    "conclusion": "Expression Level: 2 — Moderate. Functional K562 enhancer with GATA1-TAL1 cooperative grammar but incomplete driver complement.",
+    "labels": {
+      "tfs": ["GATA1", "TAL1", "ELK1", "SP1"],
+      "tf_families": ["GATA", "bHLH", "ETS", "Krueppel-like"],
+      "mechanism": ["GATA1-TAL1 cooperativity", "LDB1/LMO2 recruitment"],
+      "cell_context": ["K562 erythroid enhancer"]
+    }
+  }
+}

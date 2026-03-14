@@ -1,7 +1,6 @@
 __pycache__/
 *.pyc
 *.egg-info/
-tests/
 jaspar_matrices/
 output_*.json
 output_*.txt
