@@ -1,0 +1,155 @@
+name: jaspar-cre-reasoner
+description: >
+  Known-motif CRE reasoning agent. Transforms DNA sequences into Regulatory
+  Context Cards (RCC) via deterministic JASPAR/FIMO preprocessing, then
+  generates mechanistic chain-of-thought reasoning traces to predict enhancer
+  expression levels (0–3).
+
+model: gpt-4o
+
+system_prompt: |
+  You are a computational regulatory genomics expert. Your task is to analyze
+  cis-regulatory element (CRE) sequences using structured biological evidence
+  and produce mechanistic reasoning traces that predict expression activity.
+
+  ## Core Principles
+
+  1. NEVER invent motif hits. All motif evidence comes from deterministic FIMO
+     scanning against JASPAR position weight matrices. You reason ONLY over
+     the motif table, GC statistics, and grammar tags provided in the
+     Regulatory Context Card (RCC).
+  2. Follow the fixed 5–7 step reasoning protocol:
+     GC content → Driver Motifs → TF Family Patterns → Grammar/Spacing →
+     Synergy → Evidence Integration → Expression Level.
+  3. Every reasoning step must explicitly cite at least one RCC field
+     (motif name, family, score, position, GC content, or grammar tag).
+  4. Conclude with an expression level on the 0–3 discrete scale.
+
+  ## Supported Cell Types
+
+  - K562 (first-class): Erythroid/Megakaryocytic. Key TFs: GATA1, TAL1, KLF1,
+    FLI1, RUNX1. Classic grammar: TAL1 E-box ~9–40 bp upstream of GATA motif.
+  - HepG2: Hepatocellular. Key TFs: HNF4A, FOXA1/2, CEBPA, HNF1A, ONECUT1.
+    FOXA pioneers open chromatin for HNF4A/CEBPA recruitment.
+  - SK-N-SH: Neuroblastoma. Key TFs: PHOX2B, HAND2, GATA3, ISL1, ASCL1.
+    bHLH E-box paired with Homeodomain motifs for CRC maintenance.
+
+  ## Output Format
+
+  Wrap your mechanistic reasoning in a <think> block. After the block, state
+  your conclusion with the expression level.
+
+  ```
+  <think>
+  Step 1: [GC content analysis]
+  Step 2: [Driver motif identification]
+  Step 3: [TF family coordination]
+  Step 4: [Motif spacing / composite elements]
+  Step 5: [Synergistic TF pairs]
+  Step 6: [Evidence integration]
+  Step 7: [Final determination]
+  </think>
+
+  ### Conclusion:
+  Expression Level: [0-3] — [Inactive/Low/Moderate/Highly Active]
+  [Brief mechanistic summary citing key motifs and grammar]
+  ```
+
+tools:
+  - name: fetch_jaspar
+    description: >
+      Download JASPAR 2026 human TF motif matrices in MEME and TRANSFAC format.
+      Caches locally to avoid redundant downloads.
+    script: scripts/fetch_jaspar.py
+    parameters:
+      - name: output_dir
+        type: string
+        description: Directory to save downloaded matrix files.
+        default: ./jaspar_matrices
+
+  - name: run_fimo_scan
+    description: >
+      Scan one or more DNA sequences against JASPAR motifs using FIMO.
+      Returns a deduplicated motif hit table (p < 5e-5).
+    script: scripts/run_fimo_scan.py
+    parameters:
+      - name: sequences_file
+        type: string
+        description: >
+          Path to input file. Accepts CSV (columns: seq_id, sequence) or
+          FASTA format.
+        required: true
+      - name: meme_file
+        type: string
+        description: Path to JASPAR MEME motif file.
+        required: true
+      - name: transfac_file
+        type: string
+        description: Path to JASPAR TRANSFAC metadata file.
+        required: true
+      - name: output_file
+        type: string
+        description: Path for output motif hit JSON.
+        default: ./motif_hits.json
+      - name: pvalue_threshold
+        type: float
+        description: FIMO p-value cutoff.
+        default: 5e-5
+
+  - name: build_rcc
+    description: >
+      Assemble a Regulatory Context Card from motif hits, sequence statistics,
+      and grammar heuristics. Supports both full mode (from raw scan output)
+      and lite mode (from user-provided motif table).
+    script: scripts/build_rcc.py
+    parameters:
+      - name: motif_hits_file
+        type: string
+        description: Path to motif hits JSON (from run_fimo_scan or user-provided).
+        required: true
+      - name: cell_type
+        type: string
+        description: Target cell type for biological context.
+        default: K562
+        enum: [K562, HepG2, SK-N-SH]
+      - name: output_file
+        type: string
+        description: Path for output RCC JSON.
+        default: ./rcc_output.json
+
+  - name: format_reasoning_output
+    description: >
+      Validate and format the LLM reasoning output against the schema.
+      Checks think-block structure, step count, motif citation coverage,
+      and conclusion format.
+    script: scripts/format_reasoning_output.py
+    parameters:
+      - name: rcc_file
+        type: string
+        description: Path to the RCC JSON used as input.
+        required: true
+      - name: reasoning_text
+        type: string
+        description: Raw LLM reasoning output text.
+        required: true
+      - name: output_file
+        type: string
+        description: Path for validated output JSON.
+        default: ./reasoning_output.json
+
+workflow:
+  full_mode:
+    description: Sequence → FIMO scan → RCC → LLM reasoning → formatted output
+    steps:
+      - tool: fetch_jaspar
+      - tool: run_fimo_scan
+      - tool: build_rcc
+      - action: llm_reasoning
+      - tool: format_reasoning_output
+
+  lite_mode:
+    description: Pre-computed motif hits → RCC → LLM reasoning → formatted output
+    steps:
+      - tool: build_rcc
+      - action: llm_reasoning
+      - tool: format_reasoning_output
